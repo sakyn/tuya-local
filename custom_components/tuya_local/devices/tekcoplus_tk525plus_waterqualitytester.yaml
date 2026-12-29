@@ -1,0 +1,115 @@
+name: Water quality tester
+# Based on rovynel_8in1_poolmonitor (same DPs), without the chlorine,
+# battery and Fahrenheit DPs. Scales verified against the device display
+# (TDS, temperature, pH, ORP, salinity). EC (DP11) is in µS/cm unscaled,
+# consistent with TDS (about 2x the TDS ppm value).
+products:
+  - id: 1v3cp4f8rsfneueb
+    manufacturer: Tekcoplus
+    model: TK525PLUS_R2
+entities:
+  - entity: sensor
+    name: TDS
+    icon: "mdi:water-opacity"
+    dps:
+      - id: 1
+        type: integer
+        name: sensor
+        unit: ppm
+        class: measurement
+  - entity: sensor
+    class: temperature
+    dps:
+      - id: 2
+        type: integer
+        name: sensor
+        unit: C
+        class: measurement
+        mapping:
+          - scale: 10
+  - entity: sensor
+    class: ph
+    dps:
+      - id: 10
+        type: integer
+        name: sensor
+        class: measurement
+        mapping:
+          - scale: 100
+  - entity: sensor
+    class: conductivity
+    dps:
+      - id: 11
+        type: integer
+        name: sensor
+        unit: µS/cm
+        class: measurement
+  - entity: sensor
+    name: ORP
+    class: voltage
+    dps:
+      - id: 12
+        type: integer
+        name: sensor
+        unit: mV
+        class: measurement
+  - entity: light
+    translation_key: display
+    category: config
+    dps:
+      - id: 101
+        type: boolean
+        name: switch
+  - entity: sensor
+    name: Salinity
+    icon: "mdi:shaker-outline"
+    dps:
+      - id: 105
+        type: integer
+        name: sensor
+        unit: ppt
+        class: measurement
+        mapping:
+          - scale: 10
+  - entity: sensor
+    name: Salinity percentage
+    icon: "mdi:shaker-outline"
+    dps:
+      - id: 102
+        type: integer
+        name: sensor
+        unit: "%"
+        class: measurement
+        mapping:
+          - scale: 100
+  - entity: sensor
+    name: Specific gravity
+    icon: "mdi:scale-balance"
+    dps:
+      - id: 103
+        type: integer
+        name: sensor
+        class: measurement
+        mapping:
+          - scale: 1000
+  - entity: binary_sensor
+    name: Probe
+    class: connectivity
+    category: diagnostic
+    dps:
+      - id: 104
+        type: boolean
+        optional: true
+        name: sensor
+  - entity: select
+    translation_key: temperature_unit
+    category: config
+    dps:
+      - id: 113
+        type: string
+        name: option
+        mapping:
+          - dps_val: c
+            value: celsius
+          - dps_val: f
+            value: fahrenheit

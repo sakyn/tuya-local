@@ -1,0 +1,78 @@
+name: Circuit breaker
+# Single phase RCBO with energy meter (Tuya "Intelligent switch").
+# DP6 is 8 bytes: voltage (2 bytes, /10 V), current (3 bytes, mA),
+# power (3 bytes, W). Differs from cnc_ycb9nzf40ap_breaker in the DP6
+# layout (8 vs 18 bytes) and the frequency scale (/10).
+products:
+  - id: kupa78rwoclnsx7j
+    manufacturer: Qoltec
+    model: AquaPower Rack (DIN rail RCBO with energy meter)
+entities:
+  - entity: switch
+    translation_key: breaker
+    dps:
+      - id: 16
+        type: boolean
+        name: switch
+  - entity: sensor
+    class: energy
+    dps:
+      - id: 1
+        type: integer
+        name: sensor
+        unit: kWh
+        class: total_increasing
+        mapping:
+          - scale: 100
+  - entity: sensor
+    class: voltage
+    dps:
+      - id: 6
+        type: base64
+        name: sensor
+        unit: V
+        class: measurement
+        mask: "FFFF000000000000"
+        mapping:
+          - scale: 10
+  - entity: sensor
+    class: current
+    dps:
+      - id: 6
+        type: base64
+        name: sensor
+        unit: A
+        class: measurement
+        mask: "0000FFFFFF000000"
+        mapping:
+          - scale: 1000
+  - entity: sensor
+    class: power
+    dps:
+      - id: 6
+        type: base64
+        name: sensor
+        unit: W
+        class: measurement
+        mask: "0000000000FFFFFF"
+  - entity: sensor
+    translation_key: leakage_current
+    class: current
+    category: diagnostic
+    dps:
+      - id: 15
+        type: integer
+        name: sensor
+        unit: mA
+        class: measurement
+  - entity: sensor
+    class: frequency
+    category: diagnostic
+    dps:
+      - id: 32
+        type: integer
+        name: sensor
+        unit: Hz
+        class: measurement
+        mapping:
+          - scale: 10

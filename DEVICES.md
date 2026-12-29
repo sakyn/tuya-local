@@ -176,6 +176,7 @@
 - Royal Clima Fresh air conditioner
 - Royal Sovereign RSAI-12SA mini split air conditioner
 - Sencor MT7048C air conditioner
+- Sencor SAC MT1240C portable air conditioner
 - Sendo air conditioner
 - Sensei air conditioner
 - SmartDGM PAC-W11C01 portable air conditioner
@@ -757,6 +758,7 @@
 - PJ-1103, PJ-1103A, PJ-1103C, PJ-2101A power clamp meters
 - PowBay JGQW01-63 energy monitoring circuit breaker
 - PZIOT E01 energy meter
+- Qoltec AquaPower Rack RCBO with energy meter
 - SG600MD solar inverter (also SG700MD, other SGxx0MD and SGxx0W models) sold under various brands
 - SmartMCB SMT006 energy meter (10 byte and 8 byte phase info variants)
 - Solar Grid/Smart GTB series solar inverter
@@ -1497,6 +1499,7 @@ port and password.
 - Sundream LC-series salt pool chlorinator (rebranded as Poolomio)
 - SWS-001 smart weather station
 - TC700 Pro air quality monitor
+- Tekcoplus TK525PLUS 8-in-1 water quality tester
 - TH05Z temperature and humidity sensor
 - TH08 temperature and humidity sensor
 - TH16 temperature and humidity sensor
